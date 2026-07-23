@@ -10,7 +10,13 @@
       "Bash(curl -s -o /dev/null -w \"products=%{http_code}\\\\n\" http://localhost:5044/Product)",
       "Bash(curl -s -o /dev/null -w \"create=%{http_code}\\\\n\" http://localhost:5044/Product/Create)",
       "Bash(curl -s -o /dev/null -w \"invdetails=%{http_code}\\\\n\" http://localhost:5044/Inventory/Details/1)",
-      "Bash(curl -s --max-time 60 -X POST http://localhost:5099/chat/send -H 'Content-Type: application/json' -d '{\"message\":\"list the inventory items\",\"history\":[]}')"
+      "Bash(curl -s --max-time 60 -X POST http://localhost:5099/chat/send -H 'Content-Type: application/json' -d '{\"message\":\"list the inventory items\",\"history\":[]}')",
+      "Bash(git ls-tree *)",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Bash(git config *)",
+      "Bash(gh --version)",
+      "Bash(gh auth *)"
     ]
   }
 }

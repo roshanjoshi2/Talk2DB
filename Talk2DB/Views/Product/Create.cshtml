@@ -1,0 +1,19 @@
+@model Talk2DB.Models.Product
+@{
+    ViewData["Title"] = "New product";
+}
+
+<h1>New product</h1>
+
+<form asp-action="Create" method="post">
+    <partial name="_ProductForm" model="Model" />
+
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Add product</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

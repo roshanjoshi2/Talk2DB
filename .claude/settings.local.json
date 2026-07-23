@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(claude-api)",
+      "Bash(dotnet ef *)",
+      "Bash(dotnet build *)",
+      "Bash(/c/Program Files/Microsoft SQL Server/Client SDK/ODBC/170/Tools/Binn/sqlcmd *)",
+      "Bash(dotnet run *)",
+      "Bash(curl -s -o /dev/null -w \"inventory=%{http_code}\\\\n\" http://localhost:5044/Inventory)",
+      "Bash(curl -s -o /dev/null -w \"products=%{http_code}\\\\n\" http://localhost:5044/Product)",
+      "Bash(curl -s -o /dev/null -w \"create=%{http_code}\\\\n\" http://localhost:5044/Product/Create)",
+      "Bash(curl -s -o /dev/null -w \"invdetails=%{http_code}\\\\n\" http://localhost:5044/Inventory/Details/1)",
+      "Bash(curl -s --max-time 60 -X POST http://localhost:5099/chat/send -H 'Content-Type: application/json' -d '{\"message\":\"list the inventory items\",\"history\":[]}')"
+    ]
+  }
+}

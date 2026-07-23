@@ -1,0 +1,23 @@
+@model Talk2DB.Models.Inventory
+@{
+    ViewData["Title"] = "New inventory item";
+}
+
+<h1>New inventory item</h1>
+<p class="text-muted">
+    This is the master record for an item. Stores are stocked from it by sending units, which
+    is also what keeps the movement log complete.
+</p>
+
+<form asp-action="Create" method="post">
+    <partial name="_InventoryForm" model="Model" />
+
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Add item</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

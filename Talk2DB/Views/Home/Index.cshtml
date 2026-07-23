@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Chat";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/chat.css" asp-append-version="true" />
+}
+
+<main class="chat-shell">
+    <section class="chat-panel">
+
+        <div class="chat-header">
+            <div class="chat-header-title">
+                <span class="chat-avatar">T2</span>
+                <div>
+                    <h1>Talk2DB Assistant</h1>
+                    <p class="chat-status"><span class="status-dot"></span> Connected</p>
+                </div>
+            </div>
+            <button type="button" class="icon-btn" id="clearChat" title="Clear conversation" aria-label="Clear conversation">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0 1 12a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-12" /></svg>
+            </button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Conversation">
+            <div class="chat-empty" id="chatEmpty">
+                <span class="chat-empty-glyph">&#128172;</span>
+                <h2>Ask your database anything</h2>
+                <p>Type a question in plain English, or use the microphone to speak it.</p>
+                <div class="suggestion-row">
+                    <button type="button" class="suggestion" data-prompt="Which products are running low on stock?">Products low on stock</button>
+                    <button type="button" class="suggestion" data-prompt="What categories and stores do we have?">Categories and stores</button>
+                    <button type="button" class="suggestion" data-prompt="Put the milk on a 2 for 1 promotion.">Add a promotion</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="voice-banner" id="voiceBanner" hidden>
+            <span class="listening-wave"><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="voiceBannerText">Listening&hellip;</span>
+        </div>
+
+        <form class="chat-composer" id="chatForm" autocomplete="off">
+            <div class="composer-box">
+                <textarea id="promptInput"
+                          class="composer-input"
+                          rows="1"
+                          placeholder="Ask a question about your data&hellip;"
+                          aria-label="Message"></textarea>
+
+                <button type="button" class="mic-btn" id="micBtn" title="Speak your prompt" aria-label="Start voice input">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z" />
+                        <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+                    </svg>
+                </button>
+
+                <button type="submit" class="send-btn" id="sendBtn" title="Send" aria-label="Send message" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-8 16-2-6-6-2Z" /></svg>
+                </button>
+            </div>
+            <p class="composer-hint">
+                <span><kbd>Enter</kbd> to send &middot; <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line</span>
+                <span id="micHint"></span>
+            </p>
+        </form>
+
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

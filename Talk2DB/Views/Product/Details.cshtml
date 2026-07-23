@@ -1,0 +1,25 @@
+@model Talk2DB.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+<p class="text-muted">@Model.Description</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Product id</dt><dd class="col-sm-9">@Model.ProductId</dd>
+    <dt class="col-sm-3">UPC</dt><dd class="col-sm-9">@Model.UPC</dd>
+    <dt class="col-sm-3">Store</dt><dd class="col-sm-9">@Model.Store</dd>
+    <dt class="col-sm-3">Inventory item</dt>
+    <dd class="col-sm-9">
+        <a asp-controller="Inventory" asp-action="Details" asp-route-id="@Model.InventoryId">#@Model.InventoryId</a>
+    </dd>
+    <dt class="col-sm-3">Department</dt><dd class="col-sm-9">@Model.Department</dd>
+    <dt class="col-sm-3">Size</dt><dd class="col-sm-9">@Model.Size</dd>
+    <dt class="col-sm-3">Price</dt><dd class="col-sm-9">@Model.Sell1For.ToString("C")</dd>
+    <dt class="col-sm-3">On hand at store</dt><dd class="col-sm-9">@Model.Inventory</dd>
+    <dt class="col-sm-3">Promotion</dt><dd class="col-sm-9">@Model.Promotion</dd>
+    <dt class="col-sm-3">Promotion detail</dt><dd class="col-sm-9">@Model.PromotionDescription</dd>
+</dl>
+
+<a class="btn btn-outline-secondary" asp-action="Index">Back to products</a>

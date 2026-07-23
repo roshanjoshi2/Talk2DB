@@ -1,0 +1,102 @@
+@model Talk2DB.Models.Product
+@using Microsoft.AspNetCore.Mvc.Rendering
+@*
+    Shared field set for Create and Edit. The surrounding <form> and submit button
+    live in the parent view so each screen can label its own action.
+*@
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="UPC" class="form-label"></label>
+        <input asp-for="UPC" class="form-control" />
+        <span asp-validation-for="UPC" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="InventoryId" class="form-label">Inventory item</label>
+        @if (Model.ProductId == 0)
+        {
+            <select asp-for="InventoryId" class="form-select"
+                    asp-items="@(ViewBag.InventoryOptions as IEnumerable<SelectListItem>)">
+                <option value="">Choose the item this row is stocked from</option>
+            </select>
+        }
+        else
+        {
+            @* The link cannot move: stock already logged against it would stop reconciling. *@
+            <input class="form-control" readonly
+                   value="#@Model.InventoryId @(Model.InventoryItem?.Name ?? ViewBag.InventoryName as string)" />
+            <input asp-for="InventoryId" type="hidden" />
+        }
+        <span asp-validation-for="InventoryId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Store" class="form-label"></label>
+        <input asp-for="Store" class="form-control" list="storeOptions" />
+        <span asp-validation-for="Store" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="StoreId" class="form-label"></label>
+        <input asp-for="StoreId" class="form-control" />
+        <span asp-validation-for="StoreId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Department" class="form-label"></label>
+        <input asp-for="Department" class="form-control" />
+        <span asp-validation-for="Department" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <input asp-for="DepartmentId" class="form-control" />
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="Size" class="form-label"></label>
+        <input asp-for="Size" class="form-control" />
+        <span asp-validation-for="Size" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="Sell1For" class="form-label"></label>
+        <input asp-for="Sell1For" class="form-control" />
+        <span asp-validation-for="Sell1For" class="text-danger"></span>
+    </div>
+    <div class="col-md-2">
+        @* Read only on purpose: units reach a store through Inventory → Send to store,
+           which decrements the warehouse and logs the movement. *@
+        <label asp-for="Inventory" class="form-label"></label>
+        <input asp-for="Inventory" class="form-control" readonly disabled />
+        <small class="text-muted">Set by sending stock</small>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Promotion" class="form-label"></label>
+        <input asp-for="Promotion" class="form-control" />
+        <span asp-validation-for="Promotion" class="text-danger"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="PromotionDescription" class="form-label"></label>
+        <input asp-for="PromotionDescription" class="form-control" />
+        <span asp-validation-for="PromotionDescription" class="text-danger"></span>
+    </div>
+</div>
+
+<datalist id="storeOptions">
+    <option value="Downtown"></option>
+    <option value="Riverside"></option>
+    <option value="Northgate"></option>
+</datalist>

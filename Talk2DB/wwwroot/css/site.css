@@ -1,0 +1,80 @@
+:root {
+  --bg-base: #0b0f14;
+  --bg-elevated: #121821;
+  --bg-inset: #1a222d;
+  --border-soft: #232d3b;
+  --text-primary: #e6edf3;
+  --text-muted: #8b97a6;
+  --accent: #4f8cff;
+  --accent-hover: #6d9fff;
+  --accent-soft: rgba(79, 140, 255, 0.14);
+  --danger: #ff6b6b;
+  --success: #3ddc97;
+}
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem var(--accent-soft);
+}
+
+/* Navbar */
+.app-navbar {
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.app-navbar .navbar-brand {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-navbar .nav-link {
+  color: var(--text-muted);
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+  color: var(--text-primary);
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}

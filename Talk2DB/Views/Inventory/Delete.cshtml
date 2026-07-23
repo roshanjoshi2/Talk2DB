@@ -1,0 +1,27 @@
+@model Talk2DB.Models.Inventory
+@{
+    ViewData["Title"] = "Delete " + Model.Name;
+}
+
+<h1>Delete inventory item</h1>
+
+<div class="alert alert-warning">
+    This cannot be undone, and the item's movement history is deleted with it.
+</div>
+
+@if (TempData["ErrorMessage"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Department</dt><dd class="col-sm-9">@Model.Department</dd>
+    <dt class="col-sm-3">Price</dt><dd class="col-sm-9">@Model.Sell1For.ToString("C")</dd>
+    <dt class="col-sm-3">On hand</dt><dd class="col-sm-9">@Model.QuantityOnHand</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.InventoryId" method="post">
+    <button type="submit" class="btn btn-danger">Delete item</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+</form>
